@@ -108,6 +108,36 @@ static bool then_is_operator_continuation(TSLexer *lexer) {
     return true;
 }
 
+// A line beginning with `do <expr>` continues the preceding expression as the
+// loop-body `do` operator (e.g. a `for:`/`if:` colon-block followed by a
+// space-form `do Body`). The block forms `do:` and `do {…}` are standalone
+// macro_calls and must NOT merge, so the terminator still fires for them.
+// Assumes the leading 'd' has already been matched by the caller.
+static bool do_is_operator_continuation(TSLexer *lexer) {
+    const char *kw = "do";
+    size_t i = 0;
+    while (kw[i] != 0 && lexer->lookahead == kw[i]) {
+        lexer->advance(lexer, true);
+        i += 1;
+    }
+    // Not the whole word, or part of a longer identifier → not a `do`.
+    if (kw[i] != 0 || lexer->lookahead == '_' || iswalnum(lexer->lookahead)) {
+        return false;
+    }
+    // `do:` colon-block form → standalone macro_call.
+    if (lexer->lookahead == ':') {
+        return false;
+    }
+    // `do {…}` macro-block form → standalone macro_call.
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+        lexer->advance(lexer, true);
+    }
+    if (lexer->lookahead == '{') {
+        return false;
+    }
+    return true;
+}
+
 static bool scan_auto_terminator(
     TSLexer *lexer,
     bool met_newline
@@ -126,6 +156,9 @@ static bool scan_auto_terminator(
             return false;
         }
         if (lexer->lookahead == 't' && then_is_operator_continuation(lexer)) {
+            return false;
+        }
+        if (lexer->lookahead == 'd' && do_is_operator_continuation(lexer)) {
             return false;
         }
         return true;

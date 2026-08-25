@@ -12,10 +12,12 @@ M.StartVerseLSP = function()
 		name = 'verse-lsp',
 		cmd = {M._lspPath},
 		workspace_folders = {
-			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/Fortnite'), name = 'Fortnite'},
-			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/UnrealEngine'), name = 'UnrealEngine'},
-			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/Verse'), name = 'Verse'},
-			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/'..projectName..'-Assets'), name = projectName..'/Assets'},
+			-- {uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/Fortnite'), name = 'Fortnite'},
+			-- {uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/UnrealEngine'), name = 'UnrealEngine'},
+			-- {uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/Verse'), name = 'Verse'},
+			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/Digest/BuiltIn'), name = 'BuiltIn'},
+			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/Digest/'..projectName..'-Assets'), name = projectName..'BuiltIn/Assets'},
+			-- {uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/'..projectName..'-Assets'), name = projectName..'/Assets'},
 			{uri = vim.uri_from_fname(M._verseProjectPath..'/'..projectName..'/vproject'), name = 'vproject'},
 			{uri = vim.uri_from_fname(projectPath), name = projectName}
 		}
@@ -27,9 +29,8 @@ end
 
 vim.api.nvim_create_autocmd('BufEnter', {
     pattern = {'*.verse'},
-	callback = function(args)
+	callback = function()
         M.StartVerseLSP()
-        vim.cmd[[ScorpeonHighlightEnable]]
 	end
 })
 

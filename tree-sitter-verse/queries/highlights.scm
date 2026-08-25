@@ -236,6 +236,18 @@
     (identifier) @type)
   (#set! "priority" 201))
 
+; Inline `for. X : Container do Body`: the space-form `do` merges into the
+; type_hint, so the loop container is the do_expression's lhs. Highlight it.
+(declaration
+  type_hint: (do_expression
+    lhs: (identifier) @type)
+  (#set! "priority" 201))
+(declaration
+  type_hint: (do_expression
+    lhs: (field_expression
+      target: (identifier) @type))
+  (#set! "priority" 201))
+
 ; Anonymous parameters: :BrainrotManager.brainrot_instance (parsed as unary_expression)
 (function_declaration
   (unary_expression
@@ -626,6 +638,19 @@
     (#match? @variable "^[A-Z]")
     (#set! "priority" 250)))
 
+; Uppercase container in inline `for. X : Container do Body` (do merged into type_hint).
+(declaration
+  type_hint: (do_expression
+    lhs: (identifier) @variable
+    (#match? @variable "^[A-Z]")
+    (#set! "priority" 250)))
+(declaration
+  type_hint: (do_expression
+    lhs: (field_expression
+      target: (identifier) @variable
+      (#match? @variable "^[A-Z]")
+      (#set! "priority" 250))))
+
 ; for: multi-binding in ERROR node context (where declarations land inside an ERROR node,
 ; not a block). Pattern 1: first binding — immediately after empty for: block.
 ; Pattern 2: last binding — immediately before do: macro_call.
@@ -778,6 +803,10 @@
   macro: (identifier) @keyword.conditional
   (#match? @keyword.conditional "^(if|then|else|case)$"))
 (else_keyword) @keyword.conditional
+
+; Bare identifier as the `else` branch value: `else GiantCandidates`
+(else_expression
+  (identifier) @variable)
 
 ; Inline "then" operator: if. cond then expr — 'then' is a binary operator token
 (binary_expression
