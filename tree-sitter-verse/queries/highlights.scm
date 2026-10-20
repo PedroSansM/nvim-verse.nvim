@@ -935,6 +935,9 @@
 
 ; RHS bare identifiers (binary/unary exprs, plain args, etc.)
 (binary_expression (identifier) @variable)
+(do_expression rhs: (identifier) @variable)
+; case arm result: Value => Identifier
+(fat_arrow_expression rhs: (identifier) @variable)
 (unary_expression operand: (identifier) @variable)
 (postfix_expression operand: (identifier) @variable)
 (postfix_expression operator: "?" @operator)
@@ -948,6 +951,11 @@
   name: (identifier) @variable.parameter)
 
 (declaration rhs: (identifier) @variable)
+
+; Bare identifier returned by an inline function: GetTitle() : message = MsgTitle
+(function_declaration
+  ["=" ":="]
+  . (identifier) @variable)
 
 ; Bare identifier as expression-statement directly in a block (e.g. option result)
 (block (identifier) @variable)
