@@ -107,7 +107,7 @@ The optional debugger attaches to the server of a running UEFN play session. Run
 
 ### Setup
 
-The debugger requires the new Verse VM. Before launching a session in UEFN, open **Launch Options** from the three-dot menu next to **Launch Session** and enable **Use Verse VM**.
+The debugger can attach only when **the new Verse VM is enabled** and **a UEFN client session is running**. Before launching a session in UEFN, open **Launch Options** from the three-dot menu next to **Launch Session** and enable **Use Verse VM**.
 
 1. Install [Node.js](https://nodejs.org/) and check that `:echo executable('node')` returns `1` in Neovim.
 2. Add [nvim-dap](https://github.com/mfussenegger/nvim-dap) to the `dependencies` list in the lazy.nvim example above.
