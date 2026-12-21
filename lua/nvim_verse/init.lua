@@ -1,8 +1,18 @@
 local M = {}
+local cleanup_debugger
 
 M.setup = function(opts)
     M._lspPath = opts.lspPath
     M._verseProjectPath = opts.verseProjectPath
+
+    local debugger_enabled = opts.debugger and opts.debugger.enabled == true
+    if cleanup_debugger then
+        cleanup_debugger(not debugger_enabled)
+        cleanup_debugger = nil
+    end
+    if debugger_enabled then
+        cleanup_debugger = require('nvim_verse.debugger').setup(opts.debugger)
+    end
 end
 
 M.StartVerseLSP = function()
