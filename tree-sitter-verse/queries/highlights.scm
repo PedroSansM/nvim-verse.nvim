@@ -35,7 +35,7 @@
 ; Free function declarations
 (function_declaration
   name: (identifier) @function
-  (#not-match? @function "^(spawn|race|sync|rush|branch|block|defer|option|loop|using|map|array|profile|not|logic|if|then|else|for|first|do|return|case)$"))
+  (#not-match? @function "^(spawn|race|sync|rush|branch|block|defer|dictate|option|loop|using|map|array|profile|not|logic|if|then|else|for|first|do|return|case)$"))
 
 ; Method / extension function declared on a receiver:
 ;   (Receiver: Type).MethodName(...)
@@ -55,7 +55,7 @@
 ; Function calls
 (function_call
   function: (identifier) @function.call
-  (#not-match? @function.call "^(if|then|else|for|first|loop|do|return|and|or|not|case|spawn|race|sync|rush|branch|block|defer|option|using|map|array|profile|logic|enum|module|class|interface|struct|tuple|type)$"))
+  (#not-match? @function.call "^(if|then|else|for|first|loop|do|return|and|or|not|case|spawn|race|sync|rush|branch|block|defer|dictate|option|using|map|array|profile|logic|enum|module|class|interface|struct|tuple|type)$"))
 
 (function_call
   function: (field_expression
@@ -496,10 +496,10 @@
   (block
     (identifier) @constant))
 
-; Bare expression-statement identifiers in do/then/else/block/option/defer/array bodies
+; Bare expression-statement identifiers in do/then/else/block/option/defer/dictate/array bodies
 (macro_call
   macro: (identifier) @_macro
-  (#match? @_macro "^(do|then|else|block|option|defer|array)$")
+  (#match? @_macro "^(do|then|else|block|option|defer|dictate|array)$")
   (block
     (identifier) @variable))
 
@@ -770,7 +770,7 @@
 ; Any identifier that IS a macro keyword, regardless of context (fires in ERROR recovery
 ; where the macro_call wrapper is absent; overridden by specific macro_call patterns below)
 ((identifier) @keyword
-  (#match? @keyword "^(spawn|race|sync|rush|branch|block|defer|option|loop|using|map|array|profile|not|logic)$")
+  (#match? @keyword "^(spawn|race|sync|rush|branch|block|defer|dictate|option|loop|using|map|array|profile|not|logic)$")
   (#set! "priority" 200))
 ((identifier) @keyword.conditional
   (#match? @keyword.conditional "^(if|then|else|case)$")
@@ -780,7 +780,7 @@
   (#set! "priority" 200))
 ; Same patterns for when the keyword is an ERROR leaf node (e.g. `then Expr` without dot)
 ((ERROR) @keyword
-  (#match? @keyword "^(spawn|race|sync|rush|branch|block|defer|option|loop|using|map|array|profile|not|logic)$")
+  (#match? @keyword "^(spawn|race|sync|rush|branch|block|defer|dictate|option|loop|using|map|array|profile|not|logic)$")
   (#set! "priority" 200))
 ((ERROR) @keyword.conditional
   (#match? @keyword.conditional "^(if|then|else|case)$")
@@ -796,7 +796,7 @@
 ; Concurrency / flow control macros
 (macro_call
   macro: (identifier) @keyword
-  (#match? @keyword "^\\s*(spawn|race|sync|rush|branch|block|defer|option|loop|using|map|array|profile|not|logic)$"))
+  (#match? @keyword "^\\s*(spawn|race|sync|rush|branch|block|defer|dictate|option|loop|using|map|array|profile|not|logic)$"))
 
 ; Conditional macros
 (macro_call
@@ -837,7 +837,7 @@
 ; Any remaining macro call gets function.macro treatment (excludes keyword macros)
 (macro_call
   macro: (identifier) @function.macro
-  (#not-match? @function.macro "^\\s*(spawn|race|sync|rush|branch|block|defer|option|loop|using|map|array|profile|not|logic|if|then|else|case|for|first|do|return|enum|module|class|interface|struct|tuple|type|scoped)$"))
+  (#not-match? @function.macro "^\\s*(spawn|race|sync|rush|branch|block|defer|dictate|option|loop|using|map|array|profile|not|logic|if|then|else|case|for|first|do|return|enum|module|class|interface|struct|tuple|type|scoped)$"))
 
 ; The ':' in indent-block macro calls.
 ; The external "macro:" token is zero-length at the position after ':'; use
@@ -845,7 +845,7 @@
 (macro_call
   macro: (identifier) @_kk
   (block "macro:" @keyword)
-  (#match? @_kk "^\\s*(spawn|race|sync|rush|branch|block|defer|option|loop|using|map|array|profile|not|logic)$")
+  (#match? @_kk "^\\s*(spawn|race|sync|rush|branch|block|defer|dictate|option|loop|using|map|array|profile|not|logic)$")
   (#offset! @keyword 0 -1 0 0))
 (macro_call
   macro: (identifier) @_kc
